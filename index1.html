@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thamer Alhawawsheh</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Italiana&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Italiana', serif;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url('background.jpg') no-repeat center center/cover;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+
+        .container {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fade-in 1.5s ease-out forwards;
+            padding: 20px;
+            max-width: 90%;
+        }
+
+        @keyframes fade-in {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-message {
+            font-size: 3rem; /* زيادة حجم الخط */
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .name {
+            font-family: 'Italiana', serif;
+            font-size: 6rem; /* زيادة حجم الخط */
+            font-weight: 400;
+            margin: 0;
+            letter-spacing: 5px;
+            color: #FFD700;
+        }
+
+        .social-icons {
+            margin-top: 40px;
+        }
+
+        .social-icons .icon {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px; /* زيادة حجم الأيقونة */
+            height: 60px; /* زيادة حجم الأيقونة */
+            border: 2px solid #fff;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 30px; /* زيادة حجم أيقونة الخط */
+            text-decoration: none;
+            transition: background-color 0.3s ease-in-out;
+            margin: 0 10px;
+        }
+
+        .social-icons .icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* تعديلات خاصة بالشاشات الصغيرة (الهواتف) */
+        @media (max-width: 768px) {
+            .welcome-message {
+                font-size: 2.5rem; /* حجم أكبر للهواتف */
+            }
+            .name {
+                font-size: 4rem; /* حجم أكبر للهواتف */
+            }
+            .social-icons {
+                margin-top: 25px;
+            }
+            .social-icons .icon {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="welcome-message">Welcome</h1>
+        <h2 class="name">Thamer Alhawawsheh</h2>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/your-profile" target="_blank" class="icon" data-color="#1877F2">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/your-profile" target="_blank" class="icon" data-color="#E4405F">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/your-profile" target="_blank" class="icon" data-color="#0A66C2">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:thamer.alhawawsheh@example.com" class="icon" data-color="#EA4335">
+                <i class="fab fa-google"></i>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.container');
+            container.style.opacity = 1;
+            container.style.transform = 'translateY(0)';
+
+            const icons = document.querySelectorAll('.social-icons .icon');
+
+            icons.forEach(icon => {
+                icon.addEventListener('mousedown', (event) => {
+                    const dataColor = icon.getAttribute('data-color');
+                    icon.style.backgroundColor = dataColor;
+                    icon.style.color = '#fff';
+
+                    setTimeout(() => {
+                        icon.style.backgroundColor = 'transparent';
+                        icon.style.color = '#fff';
+                    }, 300);
+                });
+            });
+
+            const nameElement = document.querySelector('.name');
+            const nameText = nameElement.textContent;
+            nameElement.textContent = '';
+            
+            let index = 0;
+            function typeName() {
+                if (index < nameText.length) {
+                    nameElement.textContent += nameText[index];
+                    index++;
+                    setTimeout(typeName, 100);
+                }
+            }
+            
+            setTimeout(() => {
+                typeName();
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
